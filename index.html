@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Haddi Dhoro · হাদ্দি ধরো</title>
+<title>Haddi Maro · হাদ্দি মারো</title>
 <meta name="description" content="Ride a bike through a Dhaka-style street, gun in hand, and shoot the cartoon thief escaping on a rickshaw. 18+ arcade game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,9 +63,9 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:no
 
 <div class="overlay" id="start" role="dialog" aria-modal="true" aria-labelledby="stT">
   <div class="card">
-    <h1 id="stT">Haddi Dhoro</h1>
-    <div class="bn">হাদ্দি ধরো</div>
-    <p>July t3rror!st Haddi fleeing on a rickshaw. Ride, aim, shoot!</p>
+    <h1 id="stT">Haddi Maro</h1>
+    <div class="bn">হাদ্দি মারো</div>
+    <p>July t3rror!ist fleeing on a rickshaw. Ride, aim, shoot!</p>
     <ul>
       <li>Tap or click where you want to shoot.</li>
       <li>Steer with ◀ ▶ buttons, arrow keys or A / D.</li>
@@ -224,17 +224,23 @@ function drawFace(r){
   ctx.strokeStyle="#2a1a0c";ctx.lineWidth=r*.09;ctx.beginPath();ctx.arc(0,r*.78,r*.2,Math.PI*1.1,Math.PI*1.9);ctx.stroke();
 }
 function drawVillain(v,pr){
-  // rickshaw + thief with money bag, unit space
+  // rickshaw + thief (lungi, ganji, gamchha) with money bag, unit space
   drawRick({col:"#e63946",s:.3},false);
   ctx.save();
   ctx.translate(0,-.56);
   ctx.rotate(v.spin);
   ctx.translate(0,.56);
-  // torso
-  ctx.fillStyle="#1f2937";ctx.fillRect(-.12,-.86,.24,.34);
-  ctx.fillStyle="#fff";for(let i=0;i<3;i++)ctx.fillRect(-.12,-.84+i*.11,.24,.035); // striped shirt
-  // arm with bag
-  ctx.fillStyle="#1f2937";ctx.fillRect(.1,-.82,.1,.2);
+  // ganji (sleeveless vest), bare arms, lungi at the lap, gamchha over the shoulder
+  ctx.fillStyle="#c98b5a";ctx.fillRect(-.17,-.86,.34,.3);                 // bare shoulders/arms
+  ctx.fillStyle="#f3efe2";ctx.fillRect(-.11,-.86,.22,.32);                // ganji
+  ctx.fillStyle="#1f7a4d";ctx.fillRect(-.14,-.58,.28,.09);                // lungi
+  ctx.fillStyle="#e8f5ec";for(let i=0;i<4;i++){ctx.fillRect(-.14+i*.07,-.58,.015,.09)}ctx.fillRect(-.14,-.54,.28,.015);
+  ctx.save();ctx.translate(0,-.84);ctx.rotate(.55);                       // gamchha
+  ctx.fillStyle="#d62828";ctx.fillRect(-.3,-.03,.6,.09);
+  ctx.fillStyle="#fff";for(let i=0;i<6;i++)ctx.fillRect(-.28+i*.1,-.03,.012,.09);ctx.fillRect(-.3,.01,.6,.012);
+  ctx.restore();
+  // arm with money bag
+  ctx.fillStyle="#c98b5a";ctx.fillRect(.1,-.82,.1,.2);
   ctx.fillStyle="#8a5a2b";ctx.beginPath();ctx.arc(.3,-.7,.1,0,7);ctx.fill();ctx.fillRect(.27,-.83,.06,.06);
   txt("৳",.3,-.69,.1,"#ffe27a");
   ctx.translate(0,-1.02);drawFace(.16);
