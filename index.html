@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Haddi Maro · হাদ্দি মারো</title>
-<meta name="description" content="Ride a bike through a Dhaka-style street, gun in hand, and shoot the cartoon Haddi escaping on a rickshaw. 18+ arcade game.">
+<meta name="description" content="Ride a bike through a Dhaka-style street, gun in hand, and shoot the cartoon haddi escaping on a rickshaw. 18+ arcade game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;700&display=swap" rel="stylesheet">
@@ -69,7 +69,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:no
   <div class="card">
     <h1 id="stT">Haddi Maro</h1>
     <div class="bn">হাদ্দি মারো</div>
-    <p>July t3rror!st Haddi is fleeing on a rickshaw. Ride, aim, shoot!</p>
+    <p>July t3rrorist is fleeing on a rickshaw. Ride, aim, shoot!</p>
     <ul>
       <li>Tap or click where you want to shoot.</li>
       <li>Steer with ◀ ▶ buttons, arrow keys or A / D.</li>
@@ -109,6 +109,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:no
 "use strict";
 /* ================= CONFIG ================= */
 const FACE_SRC = "haddi.png";   // drop your PNG here (fictional character only). Falls back to the cartoon face.
+const KILL_SOUND_SRC = "kill.mp3";   // your own sound for a hit (mp3, wav or ogg). Missing file = built-in beep.
 const START_LIVES = 3;
 const ROADW = 1.7;     // road half-width in world units (bigger = wider road)
 const SPR = 1.3;       // roadside / vehicle sprite scale
@@ -202,9 +203,15 @@ function honk(kind,pan){
   else if(kind==="cng"){beep("square",420,410,.16,.06,pan);beep("square",420,410,.16,.06,pan,.24)}
   else{beep("sine",2100,2050,.35,.07,pan);beep("sine",2100,2050,.35,.07,pan,.2)}   // rickshaw bell
 }
+let killOK=false;const killAudio=new Audio();
+killAudio.preload="auto";killAudio.addEventListener("canplaythrough",()=>{killOK=true});killAudio.addEventListener("error",()=>{killOK=false});killAudio.src=KILL_SOUND_SRC;
+function fallbackHit(){beep("square",500,900,.12,.09);beep("square",700,1200,.15,.09,0,.09)}
 const sfx={
   shot(){noise(.16,.5,"lowpass",5000,300,0,.7);noise(.05,.35,"highpass",2000,3000);beep("sine",170,38,.2,.45)},
-  hit(){beep("square",500,900,.12,.09);beep("square",700,1200,.15,.09,0,.09)},
+  hit(){
+    if(killOK&&!muted){try{const a=killAudio.cloneNode();a.volume=1;a.play().catch(()=>fallbackHit())}catch(e){fallbackHit()}}
+    else fallbackHit();
+  },
   horn(){beep("square",330,320,.18,.06);beep("square",330,320,.18,.06,0,.22)},
   miss(){beep("sawtooth",300,70,.45,.12)},
   whoosh(pan){noise(.55,.28,"bandpass",250,1500,pan,2)},
